@@ -1,0 +1,1 @@
+export const titles:Record<string,string>={overview:'Business overview',orders:'Orders',products:'Products',categories:'Categories',brands:'Brands',sizes:'Custom sizes',inventory:'Inventory',sales:'Manual sales',discounts:'Discounts',returns:'Returns & exchanges',customers:'Customers',reports:'Reports',settings:'Appearance & shipping'};

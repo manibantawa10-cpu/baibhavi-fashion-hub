@@ -1,0 +1,177 @@
+/* Customer account dropdown */
+.account {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.active {
+  color: #976e62;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -10px;
+  z-index: 10;
+  width: 200px;
+  max-width: calc(100vw - 24px);
+  background: #fff;
+  border: 1px solid #e8e0da;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(37, 35, 34, 0.12);
+  color: #252322;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border-radius: 4px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.item svg {
+  flex-shrink: 0;
+  stroke-width: 1.6;
+}
+
+.item:hover:not(:disabled) {
+  background: #f6f2ee;
+}
+
+.logout {
+  border-top: 1px solid #eee8e3;
+  color: #98564e;
+}
+
+.item:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.message,
+.error {
+  font-size: 12px;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.message {
+  color: #716a65;
+}
+
+.error {
+  color: #98564e;
+}
+
+@media (max-width: 800px) {
+  .dropdown {
+    right: -65px;
+  }
+}
+
+/* Clothing navigation — parent and child categories */
+.clothing {
+  position: relative;
+}
+
+.clothingTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 0;
+  white-space: nowrap;
+}
+
+.clothingTrigger svg {
+  transition: transform .18s ease;
+}
+
+.clothingTrigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.clothingDropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: -16px;
+  z-index: 12;
+  width: 250px;
+  max-height: min(65vh, 460px);
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #e8e0da;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 10px 30px rgba(37, 35, 34, .12);
+}
+
+.clothingDropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  min-height: 40px;
+}
+
+.clothingDropdown button:hover {
+  background: #f6f2ee;
+  color: #704e40;
+}
+
+.allClothing {
+  font-weight: 600;
+  border-bottom: 1px solid #e8e0da;
+}
+
+.categoryGroup {
+  padding: 4px 0;
+}
+
+.categoryGroup + .categoryGroup {
+  border-top: 1px solid #f1ece7;
+}
+
+.parentCategory {
+  font-weight: 600;
+}
+
+.clothingDropdown .childCategory {
+  padding-left: 26px;
+  color: #716a65;
+  font-weight: 400;
+}
+
+@media (max-width: 800px) {
+  .navigation {
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+  }
+  .clothing {
+    width: 100%;
+  }
+  .clothingTrigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .clothingDropdown {
+    position: static;
+    width: 100%;
+    max-height: min(45vh, 350px);
+    margin-top: 5px;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clothingTrigger svg { transition: none; }
+}

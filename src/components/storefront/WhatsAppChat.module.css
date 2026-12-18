@@ -1,0 +1,52 @@
+.chat {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  /* Keep below the existing product modal and cart/checkout overlay (z-index: 20). */
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 18px;
+  background: #146c3e;
+  color: #fff;
+  border-radius: 30px;
+  box-shadow: 0 5px 20px rgba(18, 81, 48, .22);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.chat svg {
+  flex-shrink: 0;
+}
+
+.chat:hover {
+  background: #0d5932;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.chat:focus-visible {
+  outline: 3px solid #146c3e;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .chat {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    padding: 11px 14px;
+    min-height: 48px;
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat { transition: none; }
+  .chat:hover { transform: none; }
+}

@@ -1,0 +1,3 @@
+const {PrismaClient}=require('@prisma/client');const products=require('../src/lib/catalog.json');const db=new PrismaClient();
+async function main(){await db.$transaction(async tx=>{for(const p of products){await tx.product.upsert({where:{id:p.id},update:{},create:p});for(const size of ['S','M','L','XL'])await tx.variant.upsert({where:{productId_size:{productId:p.id,size}},update:{},create:{productId:p.id,size,stock:20}})}await tx.$queryRaw`SELECT setval(pg_get_serial_sequence('"Product"', 'id'), (SELECT MAX(id) FROM "Product"))`})}
+main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>db.$disconnect());

@@ -1,0 +1,2 @@
+import {db} from '../../../../lib/db';
+export async function POST(req:Request){try{const {id,delta}=await req.json();if(!Number.isInteger(id)||!Number.isInteger(delta)||!delta||Math.abs(delta)>100000)return Response.json({error:'Invalid adjustment'},{status:400});const r=await db.variant.updateMany({where:{id,stock:{gte:Math.max(0,-delta)}},data:{stock:{increment:delta}}});if(!r.count)return Response.json({error:'Not enough stock or variant missing'},{status:409});return Response.json({ok:true});}catch{return Response.json({error:'Stock update failed'},{status:400})}}

@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';import {useRouter} from 'next/navigation';
+export default function PaymentCheck({id}:{id:string}){const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');const router=useRouter();return <div><button disabled={busy} onClick={async()=>{setBusy(true);try{const r=await fetch('/api/admin/payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});const j=await r.json();setMessage(r.ok?j.status:j.error);router.refresh();}catch{setMessage('Verification unavailable');}finally{setBusy(false)}}}>Verify gateway payment</button><p role="status">{message}</p></div>}

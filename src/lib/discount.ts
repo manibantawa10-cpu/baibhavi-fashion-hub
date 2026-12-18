@@ -1,0 +1,1 @@
+export function discountFor(c:{active:boolean;minimum:number;kind:string;value:number}|null,subtotal:number){if(!c||!c.active||subtotal<c.minimum)return -1;return Math.min(subtotal,c.kind==='Percent'?Math.floor(subtotal*c.value/100):c.value);}

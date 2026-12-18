@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Everyday Linen Top",
+    "category": "Western Wear",
+    "price": 899,
+    "color": "Rose",
+    "image": "top"
+  },
+  {
+    "id": 2,
+    "name": "Classic Midi Dress",
+    "category": "Western Wear",
+    "price": 1499,
+    "color": "Olive",
+    "image": "dress"
+  },
+  {
+    "id": 3,
+    "name": "Everyday Kurta Set",
+    "category": "Ethnic Wear",
+    "price": 1899,
+    "color": "Sand",
+    "image": "kurta"
+  },
+  {
+    "id": 4,
+    "name": "Wide Leg Trousers",
+    "category": "Bottom Wear",
+    "price": 1299,
+    "color": "Charcoal",
+    "image": "pants"
+  },
+  {
+    "id": 5,
+    "name": "Soft Knit Cardigan",
+    "category": "Winter Wear",
+    "price": 1599,
+    "color": "Cream",
+    "image": "cardigan"
+  },
+  {
+    "id": 6,
+    "name": "Relaxed Cotton Shirt",
+    "category": "Western Wear",
+    "price": 1199,
+    "color": "Blue",
+    "image": "shirt"
+  }
+]
