@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { db } from '../../../lib/db';
+import ProductPrice from '../../../components/storefront/ProductPrice';
 import { indexingEnabled, siteUrl } from '../../../lib/site';
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ id: string }> };
@@ -32,7 +33,7 @@ export default async function ProductPage({ params }: Props) {
         <p className="eyebrow">{p.brand || p.category}</p>
         <h1>{p.name}</h1>
         <p>Color: {p.color}</p>
-        <p><strong>Rs. {p.price.toLocaleString('en-NP')}</strong></p>
+        <p><ProductPrice price={p.price} originalPrice={p.originalPrice}/></p>
         <p>{p.description}</p>
         <p>Available sizes: {variants.filter(v => v.stock > 0).map(v => v.size).join(', ') || 'Currently sold out'}</p>
         <a className="primary" href={`/?product=${p.id}#shop`}>View gallery &amp; shop</a>

@@ -62,6 +62,7 @@ model Product {
   category String
   brand String @default("")
   price Int
+  originalPrice Int?
   color String
   image String
   styleGroup String @default("")

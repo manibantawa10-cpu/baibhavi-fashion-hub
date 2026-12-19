@@ -1,0 +1,35 @@
+.prices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 9px;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+.regular {
+  font-weight: 600;
+}
+
+.sale {
+  color: #9b3945;
+  font-weight: 650;
+}
+
+.original {
+  color: #746a64;
+  font-size: .9em;
+  font-weight: 400;
+  text-decoration-thickness: 1px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #8c3440;
+  background: #fae9ea;
+  border-radius: 3px;
+  padding: 2px 5px;
+  white-space: nowrap;
+}

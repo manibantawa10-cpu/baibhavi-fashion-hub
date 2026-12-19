@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Footer from '../components/storefront/Footer';
 import StoreLocation from '../components/storefront/StoreLocation';
 import Header from '../components/storefront/Header';
+import ProductPrice from '../components/storefront/ProductPrice';
 import Categories from '../components/storefront/Categories';
 import Hero from '../components/storefront/Hero';
 import ServiceHighlights from '../components/storefront/ServiceHighlights';
@@ -12,6 +13,7 @@ import { Search, Heart, X, Minus, Plus, ShieldCheck } from 'lucide-react';
 import sample from '../lib/catalog.json';
 type Product = typeof sample[number] & {
   brand?: string;
+  originalPrice?: number | null;
   styleGroup?: string;
   parentCategory?: string | null;
   gallery?: string[];
@@ -294,7 +296,7 @@ export default function Home() {
           </div>
           <button className="product-name" onClick={() => { setSelected(p); setSize(p.variants?.find(v => v.stock > 0)?.size || p.variants?.[0]?.size || ''); }}>{p.name}</button>
           <p className="muted">{p.styleGroup ? `${new Set(products.filter(x => x.styleGroup === p.styleGroup).map(x => x.color)).size} colors` : p.color}</p>
-          <p>{money(p.price)}</p>
+          <p><ProductPrice price={p.price} originalPrice={p.originalPrice}/></p>
           <button className="outline" onClick={() => { setSelected(p); setSize(p.variants?.find(v => v.stock > 0)?.size || p.variants?.[0]?.size || ''); }}>Select size</button>
         </article>)}</div>
         {!visible.length && <p>No products match your search.</p>}
@@ -322,7 +324,7 @@ export default function Home() {
         </div>
         <div>
           <h2>{selected.name}</h2>
-          <p>{money(selected.price)}</p>
+          <p><ProductPrice price={selected.price} originalPrice={selected.originalPrice}/></p>
           <p>Color: {selected.color}</p>
           {selected.styleGroup && <div className="tabs" aria-label="Available colors">{products.filter(p => p.styleGroup === selected.styleGroup).map(p => <button key={p.id} className={p.id === selected.id ? 'active' : ''} onClick={() => { setSelected(p); setSize(p.variants?.find(v => v.stock > 0)?.size || p.variants?.[0]?.size || ''); }}>{p.color}</button>)}</div>}
           {selected.description && <p className="product-description">{selected.description}</p>}
@@ -349,7 +351,7 @@ export default function Home() {
                 <img loading="lazy" decoding="async" src={imageUrl(p.image)} alt="" />
                 <div>
                   <strong>{p.name}</strong>
-                  <p>Size {i.size} · {money(p.price)}</p>
+                  <p>Size {i.size} · <ProductPrice price={p.price} originalPrice={p.originalPrice}/></p>
                   <div className="quantity">
                     <button aria-label="Decrease" onClick={() => change(i.id, i.size, -1)}>
                       <Minus size={15} />
@@ -441,7 +443,7 @@ export default function Home() {
           <img loading="lazy" decoding="async" src={imageUrl(p.image)} alt="" />
           <div>
             <strong>{p.name}</strong>
-            <p>{money(p.price)}</p>
+            <p><ProductPrice price={p.price} originalPrice={p.originalPrice}/></p>
             <button className="outline" onClick={() => { setPanel(null); setSelected(p); setSize(p.variants?.find(v => v.stock > 0)?.size || p.variants?.[0]?.size || ''); }}>View product</button>
             <button className="remove" onClick={() => toggle(p.id)}>Remove</button>
           </div>
